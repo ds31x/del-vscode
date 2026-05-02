@@ -1,0 +1,32 @@
+[project]
+name = "del-vscode"
+version = "0.1.0"
+description = "VS Code 완전 제거 CLI tool (Windows/macOS/Linux)."
+readme = "README.md"
+requires-python = ">=3.7"
+license = "MIT"
+dependencies = []
+ 
+[project.scripts]
+# uv run del-vscode 또는
+# uv tool install . 후 del-vscode 로 실행 가능.
+#
+# entry point는 __main__.py의 main() function을 호출함.
+# main()은 int를 return하며,
+# console_scripts는 이 값을 exit code로 사용함.
+del-vscode = "del_vscode.__main__:main"
+ 
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+ 
+[tool.hatch.build.targets.wheel]
+packages = ["src/del_vscode"]
+ 
+# -----------------------------------------------------------
+# dev dependencies
+# -----------------------------------------------------------
+# uv add --dev <package> 로 추가 가능.
+# 예: uv add --dev pytest ruff mypy
+[dependency-groups]
+dev = []
